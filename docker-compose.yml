@@ -42,3 +42,25 @@ services:
     restart: unless-stopped
     depends_on:
       - mysql
+
+
+  browsersync:
+    image: node:18
+    working_dir: /app
+    command: >
+      npx browser-sync start
+      --proxy "nginx:80"
+      --files "/var/www/html/**/*.php,/var/www/html/**/*.css,/var/www/html/**/*.js"
+      --no-open
+      --reload-delay 200
+      --reload-debounce 500
+      --host 0.0.0.0
+      --port 3000
+      --ui-port 3001
+    ports:
+      - "3000:3000" # сайт с автообновлением
+      - "3001:3001" # UI BrowserSync
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - nginx
