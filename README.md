@@ -11,6 +11,10 @@
 
 ## Version History
 
+### Version 2.4.1 (30.11.2025)
+- Увеличен лимит загрузки файлов в Nginx: `client_max_body_size 2G;` в `default.config`
+- Теперь можно спокойно заливать большие файлы (видео, бэкапы и т.д.) без 413 ошибки
+
 ### Version 2.3
 - Базовая Docker-сборка: PHP-FPM, Nginx, MySQL, phpMyAdmin.
 
